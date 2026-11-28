@@ -67,7 +67,7 @@ def plot_time_domain(
         axes[3].plot(
             square_time,
             square_waves,
-            color="orange",
+            color="blue",
             linewidth=0.7
         )
 
