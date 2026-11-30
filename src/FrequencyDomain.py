@@ -23,14 +23,10 @@ def calculate_fft(audio, sample_rate):
         d=1.0 / sample_rate
     )
 
-    # Convert magnitude to dB
+    # Calculate linear magnitude (NOT dB)
     magnitude = 2.0 * np.abs(fft_result) / np.sum(window)
 
-    magnitude_db = 20 * np.log10(
-        np.maximum(magnitude, 1e-10)
-    )
-
-    return frequencies, magnitude_db
+    return frequencies, magnitude
 
 
 def plot_frequency_domain(
@@ -78,7 +74,7 @@ def plot_frequency_domain(
 
             axes[i].set_title(title)
             axes[i].set_xlabel("Frequency (Hz)")
-            axes[i].set_ylabel("Magnitude (dB)")
+            axes[i].set_ylabel("Magnitude")
             axes[i].grid(True)
 
         # Square waves only: CH5 + CH6
@@ -99,7 +95,7 @@ def plot_frequency_domain(
 
         axes[3].set_title("Square Waves Only - CH5 + CH6")
         axes[3].set_xlabel("Frequency (Hz)")
-        axes[3].set_ylabel("Magnitude (dB)")
+        axes[3].set_ylabel("Magnitude")
         axes[3].grid(True)
 
     # Generated vs Reference
@@ -135,7 +131,7 @@ def plot_frequency_domain(
 
     axes[4].set_title("Generated vs Reference")
     axes[4].set_xlabel("Frequency (Hz)")
-    axes[4].set_ylabel("Magnitude (dB)")
+    axes[4].set_ylabel("Magnitude")
     axes[4].legend()
     axes[4].grid(True)
 
